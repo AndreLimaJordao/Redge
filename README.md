@@ -28,7 +28,9 @@ Potential links on the map come from the project layout. A delivery animation co
 
 ### Windows portable
 
-Extract the ZIP and keep `runtime` beside `Redge Studio.exe`. Open the executable and select **Start simulation**. The package includes the [official Renode 1.17.0 portable runtime](https://github.com/renode/renode/releases/tag/v1.17.0) and its .NET runtime.
+Make sure you have installed Renode and his path defined on the enviroment variables. Redge supports the [official Renode 1.17.0 portable runtime](https://github.com/renode/renode/releases/tag/v1.17.0).
+
+Extract the ZIP and keep `runtime` beside `Redge Studio.exe`. Open the executable and select **Start simulation**.
 
 Want to try your own firmware? Open **Nodes**, choose a platform and an ELF, then select the number of copies. Set the radio and UART peripheral paths if the platform uses names other than the CC2538 defaults. The **Environment** tab holds the radio settings and the controls for attaching to an external Renode.
 
