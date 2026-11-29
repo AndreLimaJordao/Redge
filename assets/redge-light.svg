@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="184" viewBox="0 0 330 92" role="img" aria-label="REDGE — Visual Embedded Network Simulation">
+  <g fill="none" stroke="#242424" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25 38 11 64 25 64 55 38 70 12 55Z"/><path d="M12 25 38 40 64 25M38 40V70"/></g>
+  <g fill="#242424"><circle cx="12" cy="25" r="5"/><circle cx="38" cy="40" r="5"/><circle cx="64" cy="55" r="5"/></g>
+  <text x="84" y="58" font-family="Cascadia Code, Cascadia Mono, sans-serif" font-size="47" font-weight="700" letter-spacing="4" fill="#242424">REDGE</text>
+</svg>

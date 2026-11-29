@@ -1,0 +1,3 @@
+# Requires installed Renode and access to the upstream firmware assets.
+# Use from an EMPTY instance. Do not load the .redge sidecar into Renode again.
+include @scripts/multi-node/cc2538/rpl-udp.resc

@@ -1,0 +1,13 @@
+/target/
+*.log
+*.user.redge
+*.pcapng
+/assets/Cascadia*.ttf
+/out/
+
+/runtime/
+/Redge Studio.exe
+/Redge-Studio-*.zip
+/redge-live.pcap
+/redge-live.jsonl
+__pycache__/

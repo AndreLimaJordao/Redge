@@ -1,0 +1,50 @@
+name: Redge CI
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libx11-dev libxkbcommon-dev libwayland-dev libxcursor-dev libxrandr-dev libxi-dev pkg-config
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo check --locked --workspace
+      - run: cargo test --locked --workspace
+      - run: cargo clippy --locked --workspace --all-targets
+      - run: cargo run --locked -p redge-cli -- validate examples/mesh.redge
+      - run: cargo run --locked -p redge-cli -- metrics examples/events.jsonl
+      - run: cargo run --locked -p redge-cli -- pcap examples/sample.pcap
+
+  live-windows:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: Swatinem/rust-cache@v2
+      - name: Obtain Renode 1.17.0
+        shell: pwsh
+        run: |
+          gh release download v1.17.0 --repo renode/renode --pattern 'renode-1.17.0.windows-portable.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $archive = 'renode-1.17.0.windows-portable.zip'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne '18bcf145422039e8702c3e5f9864c7787561bfd5deb7a3ee6e168ecf19e2b9db') {
+            throw 'Unexpected Renode archive checksum'
+          }
+          $runtime = Join-Path $env:RUNNER_TEMP 'redge-runtime'
+          Expand-Archive $archive $runtime
+          "REDGE_RENODE=$(Join-Path $runtime 'renode_1.17.0-portable/renode.exe')" >> $env:GITHUB_ENV
+      - run: cargo build --locked -p redge-cli
+      - run: python tools/test_live.py target/debug/redge-cli.exe

@@ -1,0 +1,11 @@
+[package]
+name = "redge-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+[dependencies]
+anyhow.workspace = true
+redge-core.workspace = true
+redge-renode.workspace = true
+serde_json.workspace = true

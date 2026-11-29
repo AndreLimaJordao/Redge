@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "CC2538 unicast delivery",
+  "seed": 42,
+  "medium": "range",
+  "range": 46,
+  "tx_ratio": 1,
+  "rx_ratio": 0.5,
+  "nodes": [
+    {
+      "name": "sender",
+      "platform": "platforms/cpus/cc2538.repl",
+      "firmware": "firmware/unicast-tx.elf",
+      "radio": "sysbus.radio",
+      "uart": "sysbus.uart0",
+      "position": [
+        10,
+        10,
+        0
+      ],
+      "enabled": true
+    },
+    {
+      "name": "receiver",
+      "platform": "platforms/cpus/cc2538.repl",
+      "firmware": "firmware/unicast-rx.elf",
+      "radio": "sysbus.radio",
+      "uart": "sysbus.uart0",
+      "position": [
+        20,
+        10,
+        0
+      ],
+      "enabled": true
+    }
+  ]
+}
